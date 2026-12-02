@@ -71,7 +71,7 @@ header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
 .bar{display:flex;align-items:center;gap:16px;min-height:74px}
 .brand{display:flex;align-items:center;gap:11px;color:var(--navy)}
 .brand:hover{text-decoration:none}
-.mark{width:40px;height:40px;border-radius:11px;background:linear-gradient(150deg,var(--green),#14512f);position:relative;flex:0 0 auto;box-shadow:inset 0 0 0 2px rgba(255,255,255,.18)}
+.mark{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:#fff;box-shadow:0 0 0 1px rgba(27,94,32,.14)}
 .mark::before{content:"";position:absolute;inset:9px 10px 9px 9px;border-radius:50% 50% 4px 50%;
   border:2.5px solid var(--gold-l);border-bottom-color:transparent;border-left-color:transparent;transform:rotate(45deg)}
 .brand b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
@@ -309,7 +309,7 @@ def nav(current: str) -> str:
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap bar">
     <a class="brand" href="index.html" aria-label="{ORG_NAME} home">
-      <span class="mark" aria-hidden="true"></span>
+      <img class="mark" src="img/logo.webp" alt="" width="44" height="44" aria-hidden="true">
       <span><b>EasyDuke</b><small>Foundation</small></span>
     </a>
     <button class="menu-toggle" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav">☰</button>
@@ -411,6 +411,8 @@ def page(path, title, desc, body, current, schema="", body_class=""):
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{BASE}/{path}">
 <meta property="og:image" content="{BASE}/img/outreach.webp">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
@@ -447,6 +449,8 @@ def org_schema():
         "areaServed": {"@type": "Place", "name": "Fort Portal and Kabarole District, Uganda"},
         "openingHours": "Mo-Su 00:00-23:59",
         "hasMap": MAPS,
+        "logo": BASE + "/img/logo-512.png",
+        "image": BASE + "/img/logo-512.png",
     }, ensure_ascii=False)
 
 
