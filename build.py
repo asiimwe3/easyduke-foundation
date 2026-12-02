@@ -21,6 +21,7 @@ import os
 BASE = "https://asiimwe3.github.io/easyduke-foundation"
 ORG_NAME = "EasyDuke Foundation"
 TAGLINE = "Building Better Communities. Creating Sustainable Opportunities."
+MOTTO = "Ensigo yo mwoyo"
 PHONE = "+256 783 092936"
 PHONE2 = "+256 756 514 770"
 TEL = "+256783092936"
@@ -74,6 +75,8 @@ header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
 .mark::before{content:"";position:absolute;inset:9px 10px 9px 9px;border-radius:50% 50% 4px 50%;
   border:2.5px solid var(--gold-l);border-bottom-color:transparent;border-left-color:transparent;transform:rotate(45deg)}
 .brand b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.motto-line{font-family:Georgia,serif;font-style:italic;font-size:20px;color:var(--gold-l);margin:0 0 8px}
+.hero-motto{font-family:Georgia,serif;font-style:italic;font-size:clamp(1.05rem,2.2vw,1.35rem);color:var(--gold-l);margin:0 0 14px;letter-spacing:.01em}
 .brand small{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500}
 nav.main{margin-left:auto;display:flex;align-items:center;gap:2px;flex-wrap:wrap}
 nav.main a{color:#2b3f4a;font-size:14.5px;font-weight:500;padding:9px 11px;border-radius:8px}
@@ -324,6 +327,7 @@ def footer() -> str:
       <div>
         <a class="brand" href="index.html"><span class="mark" aria-hidden="true"></span>
           <span><b>EasyDuke</b><small>Foundation</small></span></a>
+        <p class="motto-line">&ldquo;{MOTTO}&rdquo;</p>
         <p style="margin:0;max-width:34ch">A community development organisation in Fort Portal, Western Uganda. {TAGLINE}</p>
       </div>
       <div>
@@ -433,7 +437,7 @@ def org_schema():
         "@context": "https://schema.org",
         "@type": "NGO",
         "name": ORG_NAME,
-        "slogan": TAGLINE,
+        "slogan": MOTTO,
         "url": BASE + "/",
         "description": "A community development organisation in Fort Portal, Western Uganda, working across education, conservation, youth empowerment, community welfare and sustainable livelihoods.",
         "email": EMAIL,
@@ -667,6 +671,7 @@ def build_home():
   <div class="veil"></div>
   <div class="inner">
     <div class="kicker">Fort Portal · Western Uganda</div>
+    <p class="hero-motto">&ldquo;{MOTTO}&rdquo;</p>
     <h1>Building Better Communities. <em>Creating Sustainable Opportunities.</em></h1>
     <p class="lead">EasyDuke Foundation is a community development organisation working on education, conservation, youth empowerment, community welfare and sustainable livelihoods in Western Uganda. Our trading activities pay for our community work.</p>
     <div class="hero-actions">
