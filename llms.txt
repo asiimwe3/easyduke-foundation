@@ -1,18 +1,36 @@
 # EasyDuke Foundation
 
-> A Fort Portal based organisation in Western Uganda running six programmes: Easy Duke Special Hire & Safaris, the Karamaga Swamp Walk and bird watching, camping and outdoor gear, education support for children, and community outreach. Income from travel services funds the community work.
+> A community development organisation in Fort Portal, Western Uganda, running six programmes: special hire and safaris, the Karamaga Swamp Walk, camping and outdoor gear, education support for children, community outreach through Healing Wings, and farming and sustainable livelihoods. Trading income from tourism funds the community programmes.
 
 ## Facts
-- Location: Fort Portal–Kamwenge Road, Fort Portal, Western Region, Uganda. Open 24 hours.
-- Phone and WhatsApp: +256 783 092936
+- Location: Fort Portal–Kamwenge Road, Fort Portal, Western Uganda. Open 24 hours.
+- Phone and WhatsApp: +256 783 092936 / +256 756 514 770
 - Email: easydukespecialhire@gmail.com
 - Google rating: 4.6 from 127 reviews
-- Programmes: special hire and safaris; Karamaga Swamp Walk; camping gear; education support; community outreach
-- Led from Fort Portal by Pastor Abel, who also leads Healing Wings church on the same site.
+- Founder and director: Pastor Abel (formal title to be confirmed)
+- Programmes: 01 Special Hire & Safaris; 02 Karamaga Swamp Walk; 03 Camping & Outdoor Gear; 04 Education Support; 05 Community Outreach (Healing Wings); 06 Farming & Sustainable Livelihoods
+- Crops on and around the site: coffee, bananas, cassava, avocado; bee keeping
+
+## How to read this site
+- Statistics are published only when verified. Indicators without a verified figure are shown as 'awaiting verification'.
+- Registration numbers, annual reports and financial statements are labelled as pending until the real documents exist.
+- Charitable donations and grants are described separately from commercial investment; no financial return is promised on a donation.
+- Children are not named, and photographs of children are described by scene only.
 
 ## Pages
-- [Home](https://asiimwe3.github.io/easyduke-foundation/)
-- [Programmes](https://asiimwe3.github.io/easyduke-foundation/projects.html)
+- [Home](https://asiimwe3.github.io/easyduke-foundation/index.html)
 - [About](https://asiimwe3.github.io/easyduke-foundation/about.html)
-- [Support us](https://asiimwe3.github.io/easyduke-foundation/support.html)
+- [Projects](https://asiimwe3.github.io/easyduke-foundation/projects.html)
+- [Impact](https://asiimwe3.github.io/easyduke-foundation/impact.html)
+- [Partnerships](https://asiimwe3.github.io/easyduke-foundation/partnerships.html)
+- [Transparency](https://asiimwe3.github.io/easyduke-foundation/transparency.html)
+- [Gallery](https://asiimwe3.github.io/easyduke-foundation/gallery.html)
+- [News](https://asiimwe3.github.io/easyduke-foundation/news.html)
+- [Donate](https://asiimwe3.github.io/easyduke-foundation/donate.html)
 - [Contact](https://asiimwe3.github.io/easyduke-foundation/contact.html)
+- [Special Hire & Safaris](https://asiimwe3.github.io/easyduke-foundation/project-special-hire.html)
+- [Karamaga Swamp Walk](https://asiimwe3.github.io/easyduke-foundation/project-swamp-walk.html)
+- [Camping & Outdoor Gear](https://asiimwe3.github.io/easyduke-foundation/project-camping.html)
+- [Education Support](https://asiimwe3.github.io/easyduke-foundation/project-education.html)
+- [Community Outreach — Healing Wings](https://asiimwe3.github.io/easyduke-foundation/project-outreach.html)
+- [Farming & Sustainable Livelihoods](https://asiimwe3.github.io/easyduke-foundation/project-farming.html)

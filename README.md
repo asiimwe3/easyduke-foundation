@@ -1,30 +1,37 @@
 # EasyDuke Foundation
 
-Website for EasyDuke Foundation, Fort Portal, Western Uganda: one organisation
-running five programmes (special hire and safaris, Karamaga Swamp Walk, camping
-gear, education support, community outreach).
+Website for EasyDuke Foundation, Fort Portal, Western Uganda: a community
+development organisation running six programmes.
 
-## Structure
-- `index.html` — home: what the foundation is, the five programmes, the funding model
-- `projects.html` — each programme in detail
-- `about.html` — why it exists, how it works, who runs it
-- `support.html` — four ways to help, plus an honest note on money
-- `contact.html` — phone, WhatsApp, email, map, message form
-- `styles.css` — shared design system
-- `robots.txt`, `sitemap.xml`, `llms.txt` — crawl and AI-index files
+## Built from one file
+`build.py` holds the layout, navigation, stylesheet and all page content, and
+regenerates every page. Do not hand-edit the generated HTML; edit `build.py`
+and run:
 
-## Content policy for this site
-No stock photography and no invented numbers. Every image slot is a labelled
-placeholder until a real photograph of the team, vehicles or swamp is supplied.
-Figures (children supported, years running, money spent) are published only when
-they can be checked.
+    python3 build.py        # all pages, styles.css, sitemap, robots, llms.txt
+    python3 make_pdf.py     # proposal/EasyDuke-Foundation-Project-Proposal.pdf
 
-## Still to supply
-1. Real photographs: the team, the vehicles, the swamp walk, the compound.
-2. Confirmed figures for the education programme, if they are to be published.
-3. Donation channel (bank or mobile money) and a short account of spending.
-4. The founder's name and role, if Pastor Abel is to be named on the site.
-5. A custom domain, then add a `CNAME` file with the domain.
+## Pages
+index, about, projects, six `project-*.html` pages, impact, partnerships,
+donate, transparency, news, gallery, contact. `support.html` is a redirect to
+donate.html so old links keep working.
 
-## Deploy
-Static, no build step. GitHub Pages from `main`.
+## Updating the impact figures
+Edit `data/impact.json`. A number is published; `null` shows "Awaiting
+verification". Only enter figures checked against records.
+
+## Content rules
+- No stock photography. Every image is the foundation's own, converted to WebP.
+- No invented statistics, registration numbers, reports or partners. Anything
+  unconfirmed is labelled as pending, in the page and in the proposal PDF.
+- Children are never named, and photographs of children are described by scene.
+- Donations and commercial investment are described separately, and no
+  financial return is promised on a donation.
+
+## Still needed from the organisation
+1. Registration details and governance composition.
+2. Verified impact baseline (children, farmers, youth, households, activities, jobs).
+3. Donation channel: bank or mobile money details, or a payment provider.
+4. Written safeguarding and anti-fraud policies.
+5. Formal title and consent for the founder's name.
+6. Custom domain, then add a `CNAME` file with the domain.

@@ -1,0 +1,10 @@
+{
+  "children_supported": null,
+  "farmers_reached": null,
+  "youth_trained": null,
+  "households_reached": null,
+  "conservation_activities": null,
+  "jobs_created": null,
+  "updated": "not yet verified",
+  "_comment": "Set a number to publish it on impact.html. Leave null to show 'Awaiting verification'. Only enter figures checked against records."
+}
