@@ -1,5 +1,4 @@
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
 :root{
   --navy:#0b2233; --navy-2:#123449; --navy-3:#1a4661;
   --green:#1f7a4d; --green-l:#2f9d63; --green-soft:#e8f3ed;
@@ -13,7 +12,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);
-  font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-family:"Segoe UI","Inter",-apple-system,BlinkMacSystemFont,Arial,sans-serif;
   font-size:16.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
 img{max-width:100%;display:block}
 a{color:var(--green);text-decoration:none}
@@ -48,7 +47,8 @@ nav.main{margin-left:auto;display:flex;align-items:center;gap:2px;flex-wrap:wrap
 nav.main a{color:#2b3f4a;font-size:14.5px;font-weight:500;padding:9px 11px;border-radius:8px}
 nav.main a:hover{background:var(--green-soft);color:var(--green);text-decoration:none}
 nav.main a[aria-current="page"]{color:var(--green);background:var(--green-soft);font-weight:600}
-nav.main a.donate{background:var(--gold);color:#231a02;font-weight:600;padding:10px 18px;margin-left:8px}
+nav.main a.donate{background:var(--blue);color:#fff;font-weight:600;padding:10px 18px;margin-left:8px;border-radius:4px}
+nav.main a.donate:hover{background:var(--blue-d);color:#fff}
 nav.main a.donate:hover{background:var(--gold-l);color:#231a02}
 .menu-toggle{display:none;margin-left:auto;width:44px;height:40px;border:1px solid var(--border);
   background:#fff;border-radius:9px;font-size:18px;color:var(--navy);cursor:pointer}
@@ -72,7 +72,7 @@ nav.main a.donate:hover{background:var(--gold-l);color:#231a02}
 .hero .shot{position:absolute;inset:0}
 .hero .shot img{width:100%;height:100%;object-fit:cover;opacity:.42}
 .hero .veil{position:absolute;inset:0;background:
-  linear-gradient(100deg,rgba(8,28,42,.94) 0%,rgba(8,28,42,.82) 45%,rgba(8,28,42,.45) 100%)}
+  rgba(20,58,44,.66)}
 .hero .inner{position:relative;padding:82px 22px 74px;max-width:var(--maxw);margin:0 auto}
 .kicker{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:600;
   letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l);margin-bottom:18px}
@@ -88,7 +88,7 @@ nav.main a.donate:hover{background:var(--gold-l);color:#231a02}
 .hero-facts span{font-size:12.5px;color:#b9cbd5}
 
 /* page header (inner pages) */
-.phead{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 70%,#17506b 100%);color:#fff;padding:58px 0 54px}
+.phead{background:var(--green);color:#fff;padding:56px 0 52px}
 .phead h1{color:#fff;max-width:26ch}
 .phead p{color:#c9d8e1;max-width:66ch;margin:0}
 .crumbs{font-size:13px;color:#9db4c1;margin-bottom:14px}
@@ -162,7 +162,7 @@ ul.ticks.gold li::before{border-color:var(--gold)}
 .story cite{font-size:13.5px;color:var(--muted);font-style:normal}
 
 /* partner band */
-.band{background:linear-gradient(120deg,var(--navy),var(--navy-3));color:#fff;border-radius:14px;
+.band{background:var(--green);color:#fff;border-radius:4px;
   padding:42px;box-shadow:var(--shadow-lg)}
 .band h2{color:#fff}
 .band p{color:#c9d8e1;max-width:62ch}
@@ -250,3 +250,102 @@ footer.site .brand small{color:#8ea6b4}
   .foot-grid{grid-template-columns:1fr}
   .wa{right:12px;bottom:12px;padding:11px 15px;font-size:13.5px}
 }
+
+/* ============================================================
+   EASYDUKE FOUNDATION — REFINED DESIGN SYSTEM
+   Microsoft-inspired: white ground, forest green identity,
+   controlled blue for actions, charcoal text, flat surfaces.
+   ============================================================ */
+:root{
+  --white:#ffffff;
+  --green:#174b38; --green-l:#1e5c45; --green-soft:#eaf2ec;
+  --blue:#0067b8; --blue-d:#005494;
+  --charcoal:#242424; --grey:#f5f5f5; --grey-2:#616161;
+  --navy:#242424; --navy-2:#174b38; --navy-3:#174b38;
+  --gold:#0067b8; --gold-l:#eaf2ec;
+  --bg:#ffffff; --card:#ffffff; --text:#242424; --muted:#616161;
+  --border:#e3e3e3; --radius:4px;
+  --shadow:0 1px 2px rgba(0,0,0,.04);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.07);
+  --font:"Segoe UI","Inter",-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+}
+body{background:var(--white);color:var(--charcoal);font-family:var(--font);font-size:16.5px;line-height:1.7}
+h1,h2,h3,h4{color:var(--charcoal);font-weight:600;letter-spacing:-.012em}
+h1{font-weight:600}
+a{color:var(--blue);text-decoration:none}
+a:hover{color:var(--blue-d);text-decoration:underline}
+
+/* header */
+.site{background:#fff;border-bottom:1px solid var(--border)}
+.brand b{color:var(--green)}
+.brand small{color:var(--grey-2);letter-spacing:.16em}
+nav.main a{color:#3b3b3b;border-radius:3px}
+nav.main a:hover{background:var(--green-soft);color:var(--green);text-decoration:none}
+nav.main a[aria-current="page"]{color:var(--green);font-weight:600;background:var(--green-soft)}
+
+/* buttons: flat, square-ish, one action colour */
+.btn{border-radius:4px;background:var(--green);color:#fff;font-weight:600;box-shadow:none;border:1px solid transparent}
+.btn:hover{background:var(--green-l);color:#fff;transform:none;box-shadow:none;text-decoration:none}
+.btn.gold{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.gold:hover{background:var(--blue-d);color:#fff;border-color:var(--blue-d)}
+.btn.ghost{background:#fff;color:var(--green);border-color:#c9d3cd}
+.btn.ghost:hover{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.btn.on-dark{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
+.btn.on-dark:hover{background:#fff;color:var(--green);border-color:#fff}
+
+/* hero: one photograph, solid scrim, restrained type */
+.hero{background:var(--green);color:#fff}
+.hero .shot img{opacity:1;object-position:center 42%}
+.hero .veil{background:rgba(20,58,44,.66)}
+.hero .inner{padding:76px 22px 64px}
+.hero h1{color:#fff;font-weight:600;letter-spacing:-.02em;max-width:26ch}
+.hero h1 em{color:#fff;font-style:normal}
+.hero .lead{color:rgba(255,255,255,.94);max-width:58ch}
+.hero-motto{font-family:var(--font);font-style:normal;font-weight:500;color:#d6e7dc;letter-spacing:.02em}
+.kicker{color:#d6e7dc;letter-spacing:.16em}
+.hero-actions{margin-top:26px}
+.hero-facts{margin-top:44px;background:transparent;border:0;gap:1px}
+.hero-facts div{background:rgba(0,0,0,.22);padding:16px 18px}
+.hero-facts b{color:#fff}
+.hero-facts span{color:rgba(255,255,255,.82)}
+
+/* sections */
+section.alt{background:var(--grey);border-top:1px solid #ebebeb;border-bottom:1px solid #ebebeb}
+.eyebrow{color:var(--green);letter-spacing:.14em;font-weight:600}
+.motto-line{font-family:var(--font);font-style:italic;color:var(--green);font-size:19px}
+
+/* cards + content blocks */
+.card{border:1px solid var(--border);border-radius:4px;box-shadow:none;background:#fff}
+.card:hover{transform:none;border-color:#cfd8d3;box-shadow:var(--shadow-lg)}
+.card .ico{background:var(--green-soft);color:var(--green);border-radius:4px}
+.pcard{border-radius:4px;border:1px solid var(--border);box-shadow:none}
+.pcard:hover{transform:none;box-shadow:var(--shadow-lg)}
+.phead{color:var(--green)}
+.band{background:var(--green);border-radius:4px}
+.band h2{color:#fff}
+.band p{color:rgba(255,255,255,.92)}
+.notice{background:var(--green-soft);border:1px solid #cfe0d6;border-left:4px solid var(--green);border-radius:4px;color:#22463a}
+.notice b{color:var(--green)}
+.stats{gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px}
+.stat{background:#fff;border:0;border-radius:0;box-shadow:none;padding:24px}
+.stat b{color:var(--green)}
+.stat span{color:var(--grey-2)}
+.stat .note{background:var(--grey);color:var(--grey-2);border-radius:3px}
+
+/* photography: consistent ratios, flat framing */
+.photo{border-radius:4px;box-shadow:none;border:1px solid var(--border);background:#fff}
+.photo img{aspect-ratio:16/9;object-fit:cover;object-position:center 45%}
+.photo.tall img{aspect-ratio:3/4;object-position:center 30%}
+.photo figcaption{color:var(--grey-2);background:#fff}
+
+/* tables, forms, misc */
+.tag{background:var(--green-soft);color:var(--green);border-radius:3px}
+.crumbs{color:var(--grey-2)}
+.crumbs a{color:var(--grey-2)}
+.wa{background:var(--green)}
+.legal,.form-note{color:var(--grey-2)}
+input,select,textarea{border:1px solid #cfcfcf;border-radius:4px;font-family:var(--font)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue)}
+.foot-grid a{color:rgba(255,255,255,.86)}
+.skip{background:var(--green)}
+
