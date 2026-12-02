@@ -466,8 +466,16 @@ PROJECTS = [
         "slug": "special-hire", "num": "01", "title": "Special Hire & Safaris",
         "tag": "Economic empowerment", "img": "vehicle.webp",
         "images": [("vehicle.webp", "One of the vehicles available for hire, with a driver."),
+                   ("safari-vehicle.webp", "A guest with the driver beside the safari vehicle before a trip."),
                    ("vehicle-2.webp", "The same vehicle from the side."),
-                   ("vehicle-rear.webp", "The back window lists the services the foundation runs.")],
+                   ("vehicle-rear.webp", "The back window lists the services the foundation runs."),
+                   ("elephants-1.webp", "Elephants at the water's edge, seen from the boat on the Kazinga Channel."),
+                   ("elephants-2.webp", "A family group of elephants on the bank."),
+                   ("warthogs.webp", "Warthogs grazing among candelabra euphorbia in Queen Elizabeth National Park."),
+                   ("crocodile.webp", "A crocodile resting on the channel bank."),
+                   ("kyambura-lookout.webp", "A guest and guide at the Kyambura Gorge viewpoint."),
+                   ("kyambura-gorge.webp", "Kyambura Gorge, a forested valley cut into the savannah."),
+                   ("boat-cruise.webp", "A guest on the launch cruise along the channel.")],
         "summary": "Vehicle hire and guided safaris that employ local drivers and fund the foundation's community work.",
         "intro": "Special hire is the commercial engine of EasyDuke Foundation. Visitors hire a vehicle with a driver for safaris, airport transfers and daily travel around Fort Portal. The income pays local wages and carries the programmes that do not earn money.",
         "problem": "Work in the tourism belt around Fort Portal is seasonal and often captured by operators based in Kampala. Drivers and guides who live here see little of the money that passes through, and a community organisation without an income of its own depends entirely on donors.",
@@ -493,7 +501,9 @@ PROJECTS = [
         "slug": "swamp-walk", "num": "02", "title": "Karamaga Swamp Walk",
         "tag": "Conservation", "img": "grounds.webp",
         "images": [("grounds.webp", "Trees and open ground on the site, where the walks begin."),
-                   ("gathering.webp", "Visitors gathered on the grounds.")],
+                   ("gathering.webp", "Visitors gathered on the grounds."),
+                   ("salt-pans.webp", "A guest and local guide walking the salt pans."),
+                   ("escarpment-view.webp", "A guest and guide at the escarpment lookout.")],
         "summary": "Guided walks and bird watching that give a wetland a paying value, so it stays standing.",
         "intro": "The Karamaga swamp sits beside the Fort Portal–Kamwenge road. Local guides take visitors into it on foot, explaining what lives there and why the wetland matters. Entry fees pay the guides, which turns conservation into something the community earns from.",
         "problem": "Wetlands in Western Uganda are drained and filled because they appear to have no economic value to the people living beside them. Conservation that forbids use rarely lasts; conservation that pays is more likely to.",
@@ -575,7 +585,12 @@ PROJECTS = [
         "images": [("outreach.webp", "A community outreach day with volunteers and neighbours at tables under a tent."),
                    ("meeting.webp", "A community meeting in the hall."),
                    ("talk.webp", "A talk to the team in the hall."),
-                   ("gathering.webp", "Neighbours gathered under a tent.")],
+                   ("gathering.webp", "Neighbours gathered under a tent."),
+                   ("community-visit.webp", "A home visit in the banana plots, with neighbours gathered."),
+                   ("community-talk.webp", "A speaker addressing seated residents outdoors."),
+                   ("ceremony-register.webp", "Signing the attendance register at a community event."),
+                   ("ceremony-signing.webp", "Registering at the event table."),
+                   ("team-meeting.webp", "A team meeting indoors.")],
         "summary": "Community welfare and mobilisation from the hall at Healing Wings, on the same site.",
         "intro": "Healing Wings is the church hall on the foundation site, and it is where community work happens: gatherings, welfare support for vulnerable households, awareness sessions and volunteer activity. The building serves travellers, the team and the neighbourhood.",
         "problem": "Vulnerable households in the area, particularly elderly people and families affected by illness or loss, fall outside formal support. Information about health, child protection and money matters often does not reach them.",
@@ -603,7 +618,8 @@ PROJECTS = [
         "images": [("coffee.webp", "A field visit at a coffee plot."),
                    ("banana.webp", "Bananas and cassava growing on the same plot."),
                    ("avocado.webp", "Avocado trees in fruit."),
-                   ("orchard.webp", "The avocado orchard on the grounds.")],
+                   ("orchard.webp", "The avocado orchard on the grounds."),
+                   ("farm-visit.webp", "A visit to a homestead garden with papaya and banana.")],
         "summary": "Coffee, bananas, cassava, avocados and bee keeping, with farmer training and food security.",
         "intro": "The land around the site grows coffee, bananas, cassava and avocados, and the foundation's own signage lists bee keeping alongside the walks. This programme works with farmers on the practical side: better planting, better handling after harvest, and a fairer share of the price.",
         "problem": "Smallholders in the area carry the risk of a bad season and the loss of value after harvest. Coffee and fruit are often sold unprocessed at the farm gate, and training rarely reaches the plots that need it.",
@@ -748,7 +764,7 @@ def build_home():
   <div class="eyebrow">Gallery</div>
   <h2>Life at the foundation</h2>
   <div class="photo-row" style="margin-top:24px">
-    {''.join(f'<figure class="photo reveal"><img src="img/{n}" alt="{a}" loading="lazy" decoding="async" width="960" height="432"></figure>' for n, a in [("class-1.webp","Children in the classroom"),("vehicle.webp","A vehicle for hire"),("outreach.webp","A community outreach day"),("coffee.webp","A coffee field visit"),("banana.webp","Bananas and cassava"),("avocado.webp","Avocado trees"),("meeting.webp","A community meeting"),("gathering.webp","Neighbours gathered under a tent")])}
+    {''.join(f'<figure class="photo reveal"><img src="img/{n}" alt="{a}" loading="lazy" decoding="async" width="960" height="432"></figure>' for n, a in [("class-1.webp","Children in the classroom"),("vehicle.webp","A vehicle for hire"),("elephants-1.webp","Elephants on the Kazinga Channel"),("salt-pans.webp","Walking the salt pans"),("kyambura-lookout.webp","Kyambura Gorge viewpoint"),("outreach.webp","A community outreach day"),("coffee.webp","A coffee field visit"),("banana.webp","Bananas and cassava"),("avocado.webp","Avocado trees"),("meeting.webp","A community meeting"),("gathering.webp","Neighbours gathered under a tent")])}
   </div>
   <p style="margin-top:22px"><a class="btn ghost" href="gallery.html">Open the full gallery</a></p>
 </div></section>"""
@@ -1277,17 +1293,37 @@ GALLERY = [
     ("coffee.webp", "A group at a coffee plot on a field visit", "Coffee field visit"),
     ("avocado.webp", "Avocado trees in fruit", "Avocado trees"),
     ("orchard.webp", "A man standing among avocado trees", "The orchard"),
+    ("safari-vehicle.webp", "A guest and the driver beside the safari vehicle", "Ready for a safari"),
+    ("elephants-1.webp", "Elephants at the water's edge seen from the boat", "Elephants on the Kazinga Channel"),
+    ("elephants-2.webp", "A family group of elephants on the channel bank", "Elephant family"),
+    ("warthogs.webp", "Warthogs grazing among candelabra euphorbia trees", "Warthogs in the park"),
+    ("crocodile.webp", "A crocodile resting on the channel bank", "Crocodile on the bank"),
+    ("boat-cruise.webp", "A guest in a life jacket on the launch cruise", "On the launch cruise"),
+    ("kyambura-lookout.webp", "A guest and guide at the Kyambura Gorge viewpoint", "Kyambura Gorge viewpoint"),
+    ("kyambura-gorge.webp", "Forested Kyambura Gorge seen from above", "Kyambura Gorge"),
+    ("salt-pans.webp", "A guest and a local guide on the salt pans", "Walking the salt pans"),
+    ("escarpment-view.webp", "A guest and guide at the escarpment lookout", "The escarpment lookout"),
+    ("community-visit.webp", "Neighbours gathered in the banana plots during a visit", "A community visit"),
+    ("community-talk.webp", "A speaker addressing seated residents outdoors", "Speaking to residents"),
+    ("farm-visit.webp", "Visitors at a homestead garden with papaya and banana", "A homestead garden visit"),
+    ("ceremony-register.webp", "Signing the attendance register at a community event", "Event register"),
+    ("ceremony-signing.webp", "Two attendees at the registration table", "Registration table"),
+    ("team-meeting.webp", "A team meeting held indoors", "A team meeting"),
+    ("culture-dress.webp", "Two men in traditional white robes with orange and patterned wraps", "Traditional dress"),
 ]
+
+
+TALL = {"culture-dress.webp"}
 
 
 def build_gallery():
     tiles = "".join(
-        f'<button class="photo" type="button" data-full="img/{n}" data-cap="{c}" '
+        f'<button class="photo{" tall" if n in TALL else ""}" type="button" data-full="img/{n}" data-cap="{c}" '
         f'style="padding:0;cursor:zoom-in;text-align:left">'
-        f'<img src="img/{n}" alt="{a}" loading="lazy" decoding="async" width="960" height="432">'
+        f'<img src="img/{n}" alt="{a}" loading="lazy" decoding="async" width="{720 if n in TALL else 960}" height="{960 if n in TALL else 432}">'
         f'<figcaption>{c}</figcaption></button>' for n, a, c in GALLERY)
     body = phead("Gallery", "The foundation's own photographs",
-                 "Sixteen photographs of the classroom, the team, the vehicles, the outreach days and the land. No stock images.", "Gallery")
+                 "Thirty-three photographs of the classroom, the team, the vehicles, the safaris, the outreach days and the land. No stock images.", "Gallery")
     body += f"""<section><div class="wrap">
   <div class="photo-row">{tiles}</div>
   <p class="muted" style="margin-top:20px">Photographs of children are described by scene. No child is named, and no photograph is used publicly without the family's agreement.</p>
