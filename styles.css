@@ -36,7 +36,7 @@ header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
 .bar{display:flex;align-items:center;gap:16px;min-height:74px}
 .brand{display:flex;align-items:center;gap:11px;color:var(--navy)}
 .brand:hover{text-decoration:none}
-.mark{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:#fff;box-shadow:0 0 0 1px rgba(27,94,32,.14)}
+.mark{position:relative;width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:#fff;box-shadow:0 0 0 1px rgba(27,94,32,.14)}
 .mark::before{content:"";position:absolute;inset:9px 10px 9px 9px;border-radius:50% 50% 4px 50%;
   border:2.5px solid var(--gold-l);border-bottom-color:transparent;border-left-color:transparent;transform:rotate(45deg)}
 .brand b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
@@ -349,3 +349,23 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-of
 .foot-grid a{color:rgba(255,255,255,.86)}
 .skip{background:var(--green)}
 
+
+/* ------------------------------------------------------------
+   Mobile overflow fix: grid tracks must be allowed to shrink.
+   Without min-width:0 a long address or email forces the track
+   wider than the screen, which made every page scroll sideways.
+   ------------------------------------------------------------ */
+@media (max-width:780px){
+  .foot-grid{grid-template-columns:1fr;gap:26px}
+  .foot-grid > *,.contact-grid > *,.split > *,.g2 > *,.g3 > *,.g4 > *{min-width:0}
+  .foot-grid a,.foot-grid p,footer.site .legal{overflow-wrap:anywhere}
+  .legal{flex-direction:column;gap:8px}
+}
+.foot-grid > *,.contact-grid > *{min-width:0}
+
+/* Data tables on small screens: let cells wrap and shrink instead of
+   pushing the page 15px wider than the phone. */
+@media (max-width:780px){
+  table.data{font-size:13.5px;table-layout:fixed;width:100%}
+  table.data th,table.data td{padding:8px 7px;overflow-wrap:anywhere}
+}
