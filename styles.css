@@ -41,6 +41,7 @@ header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
   border:2.5px solid var(--gold-l);border-bottom-color:transparent;border-left-color:transparent;transform:rotate(45deg)}
 .brand b{display:block;font-size:17px;font-weight:600;letter-spacing:-.01em;line-height:1.15}
 .motto-line{font-family:Georgia,serif;font-style:italic;font-size:20px;color:var(--gold-l);margin:0 0 8px}
+.motto-en{display:block;font-family:var(--font);font-style:normal;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-l);opacity:.72;margin-top:3px}
 .hero-motto{font-family:Georgia,serif;font-style:italic;font-size:clamp(1.05rem,2.2vw,1.35rem);color:var(--gold-l);margin:0 0 14px;letter-spacing:.01em}
 .brand small{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:500}
 nav.main{margin-left:auto;display:flex;align-items:center;gap:2px;flex-wrap:wrap}
