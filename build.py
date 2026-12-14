@@ -1605,6 +1605,26 @@ def build_impact_data():
         json.dump(data, fh, indent=2)
 
 
+def build_404():
+    body = phead("Page not found", "That page is not here",
+                 "The link may be out of date, or the page may have moved. Everything the foundation publishes is reachable from the menu above.", "")
+    body += f"""<section><div class="wrap">
+  <div class="grid g3">
+    <a class="card" href="index.html"><div class="ico">1</div><h3>Start again from home</h3><p>The homepage lists the programmes, the impact dashboard and how to reach the team.</p></a>
+    <a class="card" href="projects.html"><div class="ico">2</div><h3>Our programmes</h3><p>Education, conservation, camping, community welfare, farming and tour services, each described in full.</p></a>
+    <a class="card" href="contact.html"><div class="ico">3</div><h3>Talk to a person</h3><p>Call, email or message the foundation on WhatsApp and someone will point you to the right page.</p></a>
+  </div>
+</div></section>"""
+    page("404.html", f"Page not found | {ORG_NAME}",
+         "This page does not exist. Find EasyDuke Foundation's programmes, impact dashboard and contact details.",
+         body, "")
+    # a 404 should never be indexed
+    html = open("404.html", encoding="utf-8").read()
+    if '<meta name="robots"' not in html:
+        html = html.replace("</head>", '<meta name="robots" content="noindex,follow">\n</head>', 1)
+        open("404.html", "w", encoding="utf-8").write(html)
+
+
 def main():
     build_home()
     build_about()
@@ -1618,6 +1638,7 @@ def main():
     build_gallery()
     build_contact()
     build_support_alias()
+    build_404()
 
     pages = ["index.html", "about.html", "projects.html", "impact.html", "partnerships.html",
              "donate.html", "transparency.html", "news.html", "gallery.html", "contact.html"] + \
