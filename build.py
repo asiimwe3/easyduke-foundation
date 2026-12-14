@@ -1294,6 +1294,33 @@ def build_donate():
   </div>
   <p style="margin-top:22px"><a class="btn ghost" href="transparency.html">Read our transparency commitments</a></p>
 </div></section>"""
+
+    body += f"""<section class="alt"><div class="wrap">
+  <div class="eyebrow">Ways to give</div>
+  <h2>Five ways to support the work</h2>
+  <div class="grid g3" style="margin-top:24px">
+    <div class="card"><span class="tag">Individual</span><h3>One-off donation</h3>
+      <p class="muted">A single gift towards a named programme, such as classroom materials or a term of school fees.</p>
+      <a href="contact.html">Arrange a gift</a></div>
+    <div class="card"><span class="tag">Individual</span><h3>Monthly pledge</h3>
+      <p class="muted">A recurring amount that lets a programme plan a term ahead instead of month to month.</p>
+      <a href="contact.html">Set up a pledge</a></div>
+    <div class="card"><span class="tag">Corporate</span><h3>Corporate sponsorship</h3>
+      <p class="muted">A company can sponsor a specific programme, supply materials, or fund a defined activity on site.</p>
+      <a href="partnerships.html">Sponsorship options</a></div>
+    <div class="card"><span class="tag">Institutional</span><h3>Grants and development partnerships</h3>
+      <p class="muted">We welcome grant-makers and development partners who want a local implementing organisation in Kabarole.</p>
+      <a href="partnerships.html">Partnership information</a></div>
+    <div class="card"><span class="tag">In-kind</span><h3>Materials and equipment</h3>
+      <p class="muted">Exercise books, uniforms, seedlings, hives, tents or tools. In-kind support is available to arrange now.</p>
+      <a href="contact.html">Offer materials</a></div>
+    <div class="card"><span class="tag">Due diligence</span><h3>Ask us anything first</h3>
+      <p class="muted">Ask for the records behind any programme before you commit. We would rather answer questions than overstate.</p>
+      <a href="transparency.html">Transparency</a></div>
+  </div>
+  <div class="notice" style="margin-top:26px"><b>Donations are not investments.</b> A donation or grant is charitable support for community work. It is separate from the foundation commercial activities, it buys no equity, and we never promise a financial return, profit share or repayment on money given. Commercial partners who invest in the trading side, such as vehicle hire or camping, deal with us under a separate written agreement that is not a donation.</div>
+</div></section>"""
+
     page("donate.html", f"Donate | {ORG_NAME}",
          "Support EasyDuke Foundation in Fort Portal, Uganda. How to give, what your support pays for, in-kind donations, and what happens to your money.",
          body, "donate.html")
