@@ -122,7 +122,7 @@ nav.main a.donate:hover{background:var(--gold-l);color:#231a02}
 .hero-facts span{font-size:12.5px;color:#b9cbd5}
 
 /* page header (inner pages) */
-.phead{background:var(--green);color:#fff;padding:56px 0 52px}
+.phead{background:#fff;color:var(--charcoal);padding:52px 0 44px;border-bottom:1px solid var(--border)}
 .phead h1{color:#fff;max-width:26ch}
 .phead p{color:#c9d8e1;max-width:66ch;margin:0}
 .crumbs{font-size:13px;color:#9db4c1;margin-bottom:14px}
@@ -196,10 +196,10 @@ ul.ticks.gold li::before{border-color:var(--gold)}
 .story cite{font-size:13.5px;color:var(--muted);font-style:normal}
 
 /* partner band */
-.band{background:var(--green);color:#fff;border-radius:4px;
+.band{background:var(--green-soft);color:var(--charcoal);border:1px solid #cfe0d6;border-radius:4px;
   padding:42px;box-shadow:var(--shadow-lg)}
-.band h2{color:#fff}
-.band p{color:#c9d8e1;max-width:62ch}
+.band h2{color:var(--charcoal)}
+.band p{color:var(--grey-2);max-width:62ch}
 .band .hero-actions{margin-top:22px}
 
 /* tables */
@@ -225,14 +225,14 @@ form textarea{min-height:130px;resize:vertical}
 .form-note{font-size:13px;color:var(--muted);margin-top:10px}
 
 /* footer */
-footer.site{background:var(--navy);color:#b9cbd5;padding:56px 0 26px;font-size:14.5px}
-footer.site h4{color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px;font-weight:600}
-footer.site a{color:#cfdde5}
-footer.site a:hover{color:#fff}
+footer.site{background:var(--grey);color:var(--grey-2);padding:56px 0 26px;font-size:14.5px;border-top:1px solid var(--border)}
+footer.site h4{color:var(--grey-2);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px;font-weight:600}
+footer.site a{color:var(--charcoal)}
+footer.site a:hover{color:var(--blue)}
 footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:30px}
-footer.site .brand{color:#fff;margin-bottom:12px}
-footer.site .brand small{color:#8ea6b4}
+footer.site .brand{color:var(--charcoal);margin-bottom:12px}
+footer.site .brand small{color:var(--grey-2)}
 .legal{border-top:1px solid rgba(255,255,255,.14);margin-top:36px;padding-top:18px;
   display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:#8ea6b4}
 
@@ -315,7 +315,7 @@ a:hover{color:var(--blue-d);text-decoration:underline}
 .brand small{color:var(--grey-2);letter-spacing:.16em}
 nav.main a{color:#3b3b3b;border-radius:3px}
 nav.main a:hover{background:var(--green-soft);color:var(--green);text-decoration:none}
-nav.main a[aria-current="page"]{color:var(--green);font-weight:600;background:var(--green-soft)}
+nav.main a[aria-current="page"]{color:var(--green);font-weight:600;background:transparent;box-shadow:inset 0 -2px 0 var(--green)}
 
 /* buttons: flat, square-ish, one action colour */
 .btn{border-radius:4px;background:var(--green);color:#fff;font-weight:600;box-shadow:none;border:1px solid transparent}
@@ -356,8 +356,8 @@ section.alt{background:var(--grey);border-top:1px solid #ebebeb;border-bottom:1p
 .pcard:hover{transform:none;box-shadow:var(--shadow-lg)}
 .phead{color:var(--green)}
 .band{background:var(--green);border-radius:4px}
-.band h2{color:#fff}
-.band p{color:rgba(255,255,255,.92)}
+.band h2{color:var(--charcoal)}
+.band p{color:var(--grey-2)}
 .notice{background:var(--green-soft);border:1px solid #cfe0d6;border-left:4px solid var(--green);border-radius:4px;color:#22463a}
 .notice b{color:var(--green)}
 .stats{gap:1px;background:var(--border);border:1px solid var(--border);border-radius:4px}
@@ -563,7 +563,7 @@ def phead(kicker, h1, lead, crumb=None):
   {c}
   <div class="kicker">{kicker}</div>
   <h1>{h1}</h1>
-  <p class="lead" style="color:#c9d8e1">{lead}</p>
+  <p class="lead">{lead}</p>
 </div></section>"""
 
 
