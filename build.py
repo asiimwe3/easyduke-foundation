@@ -225,14 +225,14 @@ form textarea{min-height:130px;resize:vertical}
 .form-note{font-size:13px;color:var(--muted);margin-top:10px}
 
 /* footer */
-footer.site{background:var(--grey);color:var(--grey-2);padding:56px 0 26px;font-size:14.5px;border-top:1px solid var(--border)}
-footer.site h4{color:var(--grey-2);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px;font-weight:600}
-footer.site a{color:var(--charcoal)}
-footer.site a:hover{color:var(--blue)}
+footer.site{background:var(--navy);color:#cfd8e3;padding:60px 0 26px;font-size:14.5px}
+footer.site h4{color:#f5f0e7;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px;font-weight:600}
+footer.site a{color:#dfe6ee}
+footer.site a:hover{color:#f2a276}
 footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:30px}
-footer.site .brand{color:var(--charcoal);margin-bottom:12px}
-footer.site .brand small{color:var(--grey-2)}
+footer.site .brand{color:#fff;margin-bottom:12px}
+footer.site .brand small{color:#a9b8c9}
 .legal{border-top:1px solid rgba(255,255,255,.14);margin-top:36px;padding-top:18px;
   display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:#8ea6b4}
 
@@ -292,13 +292,14 @@ footer.site .brand small{color:var(--grey-2)}
    ============================================================ */
 :root{
   --white:#ffffff;
-  --green:#174b38; --green-l:#1e5c45; --green-soft:#eaf2ec;
-  --blue:#0067b8; --blue-d:#005494;
-  --charcoal:#242424; --grey:#f5f5f5; --grey-2:#616161;
-  --navy:#242424; --navy-2:#174b38; --navy-3:#174b38;
-  --gold:#0067b8; --gold-l:#eaf2ec;
-  --bg:#ffffff; --card:#ffffff; --text:#242424; --muted:#616161;
-  --border:#e3e3e3; --radius:4px;
+  --green:#142b45; --green-l:#1c3a5c; --green-soft:#f5f0e7;
+  --blue:#e87535; --blue-d:#cf6225;
+  --charcoal:#292d32; --grey:#f5f0e7; --grey-2:#5a6068;
+  --navy:#142b45; --navy-2:#142b45; --navy-3:#1c3a5c;
+  --gold:#e87535; --gold-l:#f2a276;
+  --ivory:#f5f0e7;
+  --bg:#ffffff; --card:#ffffff; --text:#292d32; --muted:#5a6068;
+  --border:#e6e0d5; --radius:6px;
   --shadow:0 1px 2px rgba(0,0,0,.04);
   --shadow-lg:0 2px 4px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.07);
   --font:"Segoe UI","Inter",-apple-system,BlinkMacSystemFont,Arial,sans-serif;
@@ -330,12 +331,12 @@ nav.main a[aria-current="page"]{color:var(--green);font-weight:600;background:tr
 /* hero: one photograph, solid scrim, restrained type */
 .hero{background:var(--green);color:#fff}
 .hero .shot img{opacity:1;object-position:center 42%}
-.hero .veil{background:rgba(20,58,44,.66)}
+.hero .veil{background:rgba(20,43,69,.68)}
 .hero .inner{padding:76px 22px 64px}
 .hero h1{color:#fff;font-weight:600;letter-spacing:-.02em;max-width:26ch}
 .hero h1 em{color:#fff;font-style:normal}
 .hero .lead{color:rgba(255,255,255,.94);max-width:58ch}
-.hero-motto{font-family:var(--font);font-style:normal;font-weight:500;color:#d6e7dc;letter-spacing:.02em}
+.hero-motto{font-family:var(--font);font-style:normal;font-weight:500;color:#f2d9c6;letter-spacing:.02em}
 .kicker{color:#d6e7dc;letter-spacing:.16em}
 .hero-actions{margin-top:26px}
 .hero-facts{margin-top:44px;background:transparent;border:0;gap:1px}
@@ -346,7 +347,7 @@ nav.main a[aria-current="page"]{color:var(--green);font-weight:600;background:tr
 /* sections */
 section.alt{background:var(--grey);border-top:1px solid #ebebeb;border-bottom:1px solid #ebebeb}
 .eyebrow{color:var(--green);letter-spacing:.14em;font-weight:600}
-.motto-line{font-family:var(--font);font-style:italic;color:var(--green);font-size:19px}
+.motto-line{font-family:var(--font);font-style:italic;color:#f2a276;font-size:19px}
 
 /* cards + content blocks */
 .card{border:1px solid var(--border);border-radius:4px;box-shadow:none;background:#fff}
@@ -778,8 +779,9 @@ def build_home():
     <h1>Building Better Communities. <em>Creating Sustainable Opportunities.</em></h1>
     <p class="lead">EasyDuke Foundation is a community development organisation working on education, conservation, youth empowerment, community welfare and sustainable livelihoods in Western Uganda. Our trading activities pay for our community work.</p>
     <div class="hero-actions">
-      <a class="btn gold" href="projects.html">Explore Our Work</a>
+      <a class="btn gold" href="donate.html">Donate</a>
       <a class="btn on-dark" href="partnerships.html">Partner With Us</a>
+      <a class="btn on-dark" href="projects.html">Explore Our Work</a>
     </div>
     <div class="hero-facts">
       <div><b>6</b><span>development programmes</span></div>
@@ -825,21 +827,53 @@ def build_home():
   <a class="btn ghost" href="impact.html">See the full impact dashboard</a>
 </div></section>"""
 
+    tourism = f"""<section class="alt"><div class="wrap"><div class="split">
+  <figure class="photo"><img src="img/safari-vehicle.webp" alt="A visitor with an EasyDuke guide beside one of the foundation vehicles" loading="lazy" width="960" height="432">
+    <figcaption>A vehicle and driver hired to visitors, one of the ways the community work is paid for.</figcaption></figure>
+  <div>
+    <div class="eyebrow">Tourism and community development</div>
+    <h2>Visitors pay for the work visitors never see</h2>
+    <p class="lead">EasyDuke runs tourism and trade on the same compound as its community programmes. Visitors hire a vehicle with a driver, walk the Karamaga swamp with a local guide, or camp on the site.</p>
+    <p>That income is not a side business. It pays the wages of the drivers and guides who live here, and the surplus carries the programmes that cannot earn: the classroom, the outreach days and the school support.</p>
+    <ul class="ticks">
+      <li>Guiding and driving fees stay with local people, not an operator based in Kampala.</li>
+      <li>Commercial income means a drop in donations does not close the classroom.</li>
+      <li>Visitors see the programmes for themselves while they are on site.</li>
+    </ul>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn" href="project-special-hire.html">Tour and travel services</a>
+      <a class="btn ghost" href="project-swamp-walk.html">The swamp walk</a>
+    </div>
+  </div>
+</div></div></section>"""
+
+    farming = f"""<section><div class="wrap"><div class="split">
+  <div>
+    <div class="eyebrow">Farming and sustainable livelihoods</div>
+    <h2>Training on working plots, not in a classroom</h2>
+    <p class="lead">Farmers learn on land that is actually being farmed. The foundation own ground is used as a demonstration site, and a farmer sees a method working on a neighbouring plot before trying it at home.</p>
+    <p>The work covers coffee, bananas, cassava and avocado, with beehives and simple post-harvest equipment alongside. The aim is that a farmer can negotiate from a stronger position when it is time to sell.</p>
+    <a class="btn ghost" href="project-farming.html">Read the farming programme</a>
+  </div>
+  <figure class="photo"><img src="img/coffee.webp" alt="A field visit at a coffee plot with farmers and visitors among the trees" loading="lazy" width="960" height="432">
+    <figcaption>A field visit at a coffee plot near Fort Portal.</figcaption></figure>
+</div></div></section>"""
+
     why = f"""<section class="dark"><div class="wrap">
   <div class="eyebrow">Why partner with EasyDuke Foundation</div>
   <h2>Local knowledge, low overheads, visible work</h2>
   <div class="grid g4" style="margin-top:26px">
     <div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)">
-      <div class="ico" style="background:rgba(201,162,39,.18);color:var(--gold-l)">◎</div>
+      <div class="ico" style="background:rgba(232,117,53,.20);color:var(--gold-l)">◎</div>
       <h3>We are the community</h3><p>Our team lives here. The people running the programmes are the people the programmes serve.</p></div>
     <div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)">
-      <div class="ico" style="background:rgba(201,162,39,.18);color:var(--gold-l)">↺</div>
+      <div class="ico" style="background:rgba(232,117,53,.20);color:var(--gold-l)">↺</div>
       <h3>Trading income first</h3><p>Vehicle hire and tourism already earn. Your funding extends programmes rather than paying for everything from zero.</p></div>
     <div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)">
-      <div class="ico" style="background:rgba(201,162,39,.18);color:var(--gold-l)">✓</div>
+      <div class="ico" style="background:rgba(232,117,53,.20);color:var(--gold-l)">✓</div>
       <h3>Honest reporting</h3><p>We say what is verified and what is not. We do not publish invented statistics to look bigger.</p></div>
     <div class="card" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)">
-      <div class="ico" style="background:rgba(201,162,39,.18);color:var(--gold-l)">⌂</div>
+      <div class="ico" style="background:rgba(232,117,53,.20);color:var(--gold-l)">⌂</div>
       <h3>One site, six programmes</h3><p>A single visit lets a partner see education, conservation, welfare and livelihoods in one place.</p></div>
   </div>
 </div></section>"""
@@ -850,7 +884,7 @@ def build_home():
   <p>We work with international donors, grant-making foundations, corporate social responsibility programmes, development partners and individual sponsors. Charitable donations and grants are separate from commercial investment, and we never promise financial returns on a donation.</p>
   <div class="hero-actions">
     <a class="btn gold" href="partnerships.html">Partner with us</a>
-    <a class="btn on-dark" href="proposal/EasyDuke-Foundation-Project-Proposal.pdf">Download our project proposal (PDF)</a>
+    <a class="btn ghost" href="proposal/EasyDuke-Foundation-Project-Proposal.pdf">Download our project proposal (PDF)</a>
   </div>
 </div></div></section>"""
 
@@ -899,11 +933,11 @@ def build_home():
   <p style="margin-inline:auto">Fund a project, sponsor a child's schooling, or partner with us on conservation or farming.</p>
   <div class="hero-actions" style="justify-content:center">
     <a class="btn gold" href="donate.html">Donate</a>
-    <a class="btn on-dark" href="contact.html">Talk to us</a>
+    <a class="btn ghost" href="contact.html">Talk to us</a>
   </div>
 </div></div></section>"""
 
-    body = hero + mission + programmes + impact + why + partner + stories + gallery + news + cta
+    body = hero + mission + programmes + impact + tourism + farming + why + partner + stories + gallery + news + cta
     page("index.html", f"{ORG_NAME} | Community development in Fort Portal, Uganda",
          "EasyDuke Foundation is a community development organisation in Fort Portal, Western Uganda, working on education, conservation, youth empowerment, community welfare and sustainable livelihoods across six programmes.",
          body, "index.html", schema=org_schema())
