@@ -123,8 +123,8 @@ nav.main a.donate:hover{background:var(--gold-l);color:#231a02}
 
 /* page header (inner pages) */
 .phead{background:#fff;color:var(--charcoal);padding:52px 0 44px;border-bottom:1px solid var(--border)}
-.phead h1{color:#fff;max-width:26ch}
-.phead p{color:#c9d8e1;max-width:66ch;margin:0}
+.phead h1{color:var(--charcoal);max-width:26ch}
+.phead p{color:var(--grey-2);max-width:66ch;margin:0}
 .crumbs{font-size:13px;color:#9db4c1;margin-bottom:14px}
 .crumbs a{color:#cfe0e8}
 
@@ -516,7 +516,7 @@ def page(path, title, desc, body, current, schema="", body_class=""):
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{desc}">
 <meta name="twitter:image" content="{BASE}/img/outreach.webp">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2026-12-14">
 {schema_block}
 </head>
 <body{body_class}>
