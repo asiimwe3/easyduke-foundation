@@ -18,7 +18,7 @@ import html
 import json
 import os
 
-BASE = "https://asiimwe3.github.io/easyduke-foundation"
+BASE = "https://easydukefoundation.it.com"
 ORG_NAME = "EasyDuke Foundation"
 TAGLINE = "Building Better Communities. Creating Sustainable Opportunities."
 MOTTO = "Ensigo yo mwoyo"
