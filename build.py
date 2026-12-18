@@ -173,7 +173,7 @@ section.dark .eyebrow{color:var(--gold-l)}
 .stat b{display:block;font-size:34px;line-height:1.05;color:var(--navy);letter-spacing:-.03em}
 .stat b.pending{font-size:15px;color:var(--muted);font-weight:500;letter-spacing:0}
 .stat span{display:block;font-size:13.5px;color:var(--muted);margin-top:6px}
-.stat .note{font-size:12px;color:#9a6b00;background:#fdf6e3;border-radius:6px;padding:3px 8px;display:inline-block;margin-top:10px}
+.stat .note{font-size:12px;color:#7A5B12;background:#FBF6E7;border-radius:6px;padding:3px 8px;display:inline-block;margin-top:10px}
 
 /* lists */
 ul.ticks{list-style:none;padding:0;margin:0 0 16px}
@@ -212,7 +212,7 @@ table.data tr:last-child td{border-bottom:0}
 table.data td .pending{color:#9a6b00}
 
 /* notice */
-.notice{background:#fdf6e3;border:1px solid #ecd9a4;border-left:4px solid var(--gold);
+.notice{background:#FBF6E7;border:1px solid #EBD8A6;border-left:4px solid var(--gold);
   border-radius:var(--radius);padding:18px 20px;font-size:14.5px;color:#5d4a12}
 .notice b{color:#3f3309}
 
@@ -227,9 +227,9 @@ form textarea{min-height:130px;resize:vertical}
 
 /* footer */
 footer.site{background:var(--navy);color:#cfd8e3;padding:60px 0 26px;font-size:14.5px}
-footer.site h4{color:#f5f0e7;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px;font-weight:600}
+footer.site h4{color:#F7F6EF;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px;font-weight:600}
 footer.site a{color:#dfe6ee}
-footer.site a:hover{color:#f2a276}
+footer.site a:hover{color:var(--gold-l)}
 footer.site ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:30px}
 footer.site .brand{color:#fff;margin-bottom:12px}
@@ -287,27 +287,29 @@ footer.site .brand small{color:#a9b8c9}
 }
 
 /* ============================================================
-   EASYDUKE FOUNDATION — REFINED DESIGN SYSTEM
-   Microsoft-inspired: white ground, forest green identity,
-   controlled blue for actions, charcoal text, flat surfaces.
+   EASYDUKE FOUNDATION — BRAND DESIGN SYSTEM
+   Deep forest green and soft gold on warm cream, editorial serif
+   headings over a clean sans body, generous spacing, flat surfaces.
    ============================================================ */
 :root{
   --white:#ffffff;
-  --green:#142b45; --green-l:#1c3a5c; --green-soft:#f5f0e7;
-  --blue:#e87535; --blue-d:#cf6225;
-  --charcoal:#292d32; --grey:#f5f0e7; --grey-2:#5a6068;
-  --navy:#142b45; --navy-2:#142b45; --navy-3:#1c3a5c;
-  --gold:#e87535; --gold-l:#f2a276;
-  --ivory:#f5f0e7;
-  --bg:#ffffff; --card:#ffffff; --text:#292d32; --muted:#5a6068;
-  --border:#e6e0d5; --radius:6px;
-  --shadow:0 1px 2px rgba(0,0,0,.04);
-  --shadow-lg:0 2px 4px rgba(0,0,0,.05),0 8px 20px rgba(0,0,0,.07);
+  --green:#123D32; --green-l:#1D5B48; --green-soft:#EAF0EC;
+  --blue:#1D5B48; --blue-d:#123D32;
+  --charcoal:#22282B; --grey:#F7F6EF; --grey-2:#5C6663;
+  --navy:#123D32; --navy-2:#123D32; --navy-3:#1D5B48;
+  --gold:#E8B85B; --gold-l:#F2D49B;
+  --ivory:#F7F6EF;
+  --bg:#F7F6EF; --card:#ffffff; --text:#22282B; --muted:#5C6663;
+  --border:#E4E0D4; --radius:8px;
+  --shadow:0 1px 2px rgba(18,61,50,.05);
+  --shadow-lg:0 2px 4px rgba(18,61,50,.05),0 12px 28px rgba(18,61,50,.08);
   --font:"Segoe UI","Inter",-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+  --font-display:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
 }
-body{background:var(--white);color:var(--charcoal);font-family:var(--font);font-size:16.5px;line-height:1.7}
-h1,h2,h3,h4{color:var(--charcoal);font-weight:600;letter-spacing:-.012em}
+body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16.5px;line-height:1.7}
+h1,h2,h3,h4{color:var(--green);font-family:var(--font-display);font-weight:600;letter-spacing:-.01em}
 h1{font-weight:600}
+section .wrap > .card, .card{background:var(--card)}
 a{color:var(--blue);text-decoration:none}
 a:hover{color:var(--blue-d);text-decoration:underline}
 
@@ -348,7 +350,7 @@ nav.main a[aria-current="page"]{color:var(--green);font-weight:600;background:tr
 /* sections */
 section.alt{background:var(--grey);border-top:1px solid #ebebeb;border-bottom:1px solid #ebebeb}
 .eyebrow{color:var(--green);letter-spacing:.14em;font-weight:600}
-.motto-line{font-family:var(--font);font-style:italic;color:#f2a276;font-size:19px}
+.motto-line{font-family:var(--font-display);font-style:italic;color:var(--gold-l);font-size:19px}
 
 /* cards + content blocks */
 .card{border:1px solid var(--border);border-radius:4px;box-shadow:none;background:#fff}
@@ -546,7 +548,7 @@ def page(path, title, desc, body, current, schema="", body_class=""):
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{seo_desc(desc)}">
 <meta name="twitter:image" content="{BASE}/img/outreach.webp">
-<link rel="stylesheet" href="styles.css?v=2026-12-14">
+<link rel="stylesheet" href="styles.css?v=2026-12-18">
 {schema_block}
 <script type="application/ld+json">{breadcrumb(path, title)}</script>
 </head>
