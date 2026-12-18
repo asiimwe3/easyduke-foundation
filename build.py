@@ -65,6 +65,13 @@ p{margin:0 0 15px}
 .skip:focus{left:0}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 
+/* utility strip */
+.utility{background:var(--un-blue);color:#06263D;font-size:12.5px;letter-spacing:.02em}
+.utility .wrap{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:7px 22px}
+.utility a{color:#06263D;font-weight:700;margin-left:16px}
+.utility a:hover{opacity:1;text-decoration:underline}
+@media(max-width:760px){.utility .u-links{display:none}.utility .wrap{justify-content:center;padding:6px 16px}}
+
 /* header */
 header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
   backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
@@ -81,8 +88,8 @@ header.site{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);
 nav.main{margin-left:auto;display:flex;align-items:center;gap:2px;flex-wrap:wrap}
 nav.main a{color:#2b3f4a;font-size:14.5px;font-weight:500;padding:9px 11px;border-radius:8px}
 nav.main a:hover{background:var(--green-soft);color:var(--green);text-decoration:none}
-nav.main a[aria-current="page"]{color:var(--green);background:var(--green-soft);font-weight:600}
-nav.main a.donate{background:var(--blue);color:#fff;font-weight:600;padding:10px 18px;margin-left:8px;border-radius:4px}
+nav.main a[aria-current="page"]{color:var(--navy);background:transparent;font-weight:700;box-shadow:inset 0 -3px 0 var(--un-blue)}
+nav.main a.donate{background:var(--blue);color:#fff;font-weight:700;padding:10px 20px;margin-left:10px;border-radius:2px;letter-spacing:.01em}
 nav.main a.donate:hover{background:var(--blue-d);color:#fff}
 nav.main a.donate:hover{background:var(--gold-l);color:#231a02}
 .menu-toggle{display:none;margin-left:auto;width:44px;height:40px;border:1px solid var(--border);
@@ -93,10 +100,10 @@ nav.main a.donate:hover{background:var(--gold-l);color:#231a02}
   background:var(--green);color:#fff;font-weight:600;font-size:15px;padding:13px 24px;
   border-radius:var(--radius);border:1px solid transparent;cursor:pointer;
   transition:transform .16s ease,background .16s ease,box-shadow .16s ease;text-align:center}
-.btn:hover{background:#17613d;color:#fff;text-decoration:none;transform:translateY(-1px);box-shadow:var(--shadow)}
+.btn:hover{background:var(--blue-dark);color:#fff;text-decoration:none;box-shadow:var(--shadow)}
 .btn.gold{background:var(--gold);color:#241a02}
 .btn.gold:hover{background:var(--gold-l);color:#241a02}
-.btn.ghost{background:transparent;color:var(--navy);border-color:#c9d6d0}
+.btn.ghost{background:transparent;color:var(--navy);border-color:#B9C6D0}
 .btn.ghost:hover{background:#fff;border-color:var(--green);color:var(--green)}
 .btn.on-dark{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
 .btn.on-dark:hover{background:rgba(255,255,255,.12);color:#fff;border-color:#fff}
@@ -111,15 +118,15 @@ nav.main a.donate:hover{background:var(--gold-l);color:#231a02}
 .hero .inner{position:relative;padding:82px 22px 74px;max-width:var(--maxw);margin:0 auto}
 .kicker{display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:600;
   letter-spacing:.2em;text-transform:uppercase;color:var(--gold-l);margin-bottom:18px}
-.kicker::before{content:"";width:26px;height:2px;background:var(--gold)}
+.kicker::before{content:"";width:26px;height:2px;background:var(--un-blue)}
 .hero h1{color:#fff;max-width:24ch;margin-bottom:16px}
-.hero h1 em{font-style:normal;color:var(--gold-l)}
+.hero h1 em{font-style:normal;color:#7FD3F0}
 .hero .lead{color:#d7e3ea;max-width:60ch;margin-bottom:26px}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
 .hero-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:46px;
   background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);overflow:hidden}
 .hero-facts div{background:rgba(8,28,42,.55);padding:16px 18px}
-.hero-facts b{display:block;font-size:20px;color:#fff;letter-spacing:-.02em}
+.hero-facts b{display:block;font-size:22px;font-weight:700;color:#fff;letter-spacing:-.02em}
 .hero-facts span{font-size:12.5px;color:#b9cbd5}
 
 /* page header (inner pages) */
@@ -148,7 +155,7 @@ section.dark .eyebrow{color:var(--gold-l)}
 /* cards */
 .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
   padding:26px;box-shadow:var(--shadow);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
-.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:#bfd6c9}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg);border-color:var(--un-blue)}
 .card p:last-child{margin-bottom:0}
 .card .ico{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;
   background:var(--green-soft);color:var(--green);font-weight:700;font-size:18px;margin-bottom:14px}
@@ -287,27 +294,30 @@ footer.site .brand small{color:#a9b8c9}
 }
 
 /* ============================================================
-   EASYDUKE FOUNDATION — BRAND DESIGN SYSTEM
-   Deep forest green and soft gold on warm cream, editorial serif
-   headings over a clean sans body, generous spacing, flat surfaces.
+   EASYDUKE FOUNDATION — INSTITUTIONAL SYSTEM
+   Clean, authoritative and blue-led, in the spirit of un.org:
+   white ground, UN blue accents, deep navy for weight, flat
+   surfaces, tight corners and a strict sans-serif hierarchy.
    ============================================================ */
 :root{
   --white:#ffffff;
-  --green:#123D32; --green-l:#1D5B48; --green-soft:#EAF0EC;
-  --blue:#1D5B48; --blue-d:#123D32;
-  --charcoal:#22282B; --grey:#F7F6EF; --grey-2:#5C6663;
-  --navy:#123D32; --navy-2:#123D32; --navy-3:#1D5B48;
+  --un-blue:#009EDB; --blue-deep:#0A6BA8; --blue-dark:#08405F;
+  --navy:#0B2545; --navy-2:#123356; --navy-3:#1B4B73;
+  --green:#0B2545; --green-l:#0A6BA8; --green-soft:#E8F4FA;
+  --blue:#0A6BA8; --blue-d:#08405F;
   --gold:#E8B85B; --gold-l:#F2D49B;
-  --ivory:#F7F6EF;
-  --bg:#F7F6EF; --card:#ffffff; --text:#22282B; --muted:#5C6663;
-  --border:#E4E0D4; --radius:8px;
-  --shadow:0 1px 2px rgba(18,61,50,.05);
-  --shadow-lg:0 2px 4px rgba(18,61,50,.05),0 12px 28px rgba(18,61,50,.08);
-  --font:"Segoe UI","Inter",-apple-system,BlinkMacSystemFont,Arial,sans-serif;
-  --font-display:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;
+  --ivory:#F4F7F9; --cream:#F7F6EF;
+  --grey:#F4F7F9; --grey-2:#54646F;
+  --charcoal:#1D1D1B; --text:#1D1D1B; --muted:#54646F;
+  --bg:#F4F7F9; --card:#ffffff;
+  --border:#DDE3E8; --radius:3px;
+  --shadow:0 1px 2px rgba(11,37,69,.06);
+  --shadow-lg:0 2px 4px rgba(11,37,69,.06),0 10px 24px rgba(11,37,69,.10);
+  --font:"Roboto","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-display:var(--font);
 }
 body{background:var(--bg);color:var(--text);font-family:var(--font);font-size:16.5px;line-height:1.7}
-h1,h2,h3,h4{color:var(--green);font-family:var(--font-display);font-weight:600;letter-spacing:-.01em}
+h1,h2,h3,h4{color:var(--navy);font-family:var(--font-display);font-weight:700;letter-spacing:-.015em}
 h1{font-weight:600}
 section .wrap > .card, .card{background:var(--card)}
 a{color:var(--blue);text-decoration:none}
@@ -408,7 +418,8 @@ def nav(current: str) -> str:
         cur = ' aria-current="page"' if href == current else ""
         items.append(f'<a href="{href}"{cur}>{label}</a>')
     items.append('<a class="donate" href="donate.html">Support Us</a>')
-    return f"""<header class="site">
+    return f"""<div class="utility"><div class="wrap"><span>Fort Portal · Western Uganda</span><span class="u-links"><a href="partnerships.html">Partner with us</a><a href="transparency.html">Transparency</a><a href="contact.html">Contact</a></span></div></div>
+<header class="site">
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap bar">
     <a class="brand" href="index.html" aria-label="{ORG_NAME} home">
