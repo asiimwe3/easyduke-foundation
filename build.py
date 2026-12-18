@@ -653,13 +653,11 @@ PROJECTS = [
         "images": [("vehicle.webp", "One of the vehicles available for hire, with a driver."),
                    ("safari-vehicle.webp", "A guest with the driver beside the safari vehicle before a trip."),
                    ("vehicle-2.webp", "The same vehicle from the side."),
-                   ("vehicle-rear.webp", "The back window lists the services the foundation runs."),
                    ("elephants-1.webp", "Elephants at the water's edge, seen from the boat on the Kazinga Channel."),
                    ("elephants-2.webp", "A family group of elephants on the bank."),
                    ("warthogs.webp", "Warthogs grazing among candelabra euphorbia in Queen Elizabeth National Park."),
                    ("crocodile.webp", "A crocodile resting on the channel bank."),
                    ("kyambura-lookout.webp", "A guest and guide at the Kyambura Gorge viewpoint."),
-                   ("kyambura-gorge.webp", "Kyambura Gorge, a forested valley cut into the savannah."),
                    ("boat-cruise.webp", "A guest on the launch cruise along the channel.")],
         "summary": "Vehicle hire and guided safaris that employ local drivers and fund the foundation's community work.",
         "intro": "Special hire is the commercial engine of EasyDuke Foundation. Visitors hire a vehicle with a driver for safaris, airport transfers and daily travel around Fort Portal. The income pays local wages and carries the programmes that do not earn money.",
@@ -684,11 +682,10 @@ PROJECTS = [
     },
     {
         "slug": "swamp-walk", "num": "02", "title": "Karamaga Swamp Walk",
-        "tag": "Conservation", "img": "grounds.webp",
-        "images": [("grounds.webp", "Trees and open ground on the site, where the walks begin."),
-                   ("gathering.webp", "Visitors gathered on the grounds."),
-                   ("salt-pans.webp", "A guest and local guide walking the salt pans."),
-                   ("escarpment-view.webp", "A guest and guide at the escarpment lookout.")],
+        "tag": "Conservation", "img": "escarpment-view.webp",
+        "images": [("escarpment-view.webp", "A guide and a guest at a lookout above green wetland and forest."),
+                   ("salt-pans.webp", "A guest and a local guide walking across the salt pans."),
+                   ("kyambura-gorge.webp", "Wetland and riverine forest seen from the rim of a gorge in Western Uganda.")],
         "summary": "Guided walks and bird watching that give a wetland a paying value, so it stays standing.",
         "intro": "The Karamaga swamp sits beside the Fort Portal–Kamwenge road. Local guides take visitors into it on foot, explaining what lives there and why the wetland matters. Entry fees pay the guides, which turns conservation into something the community earns from.",
         "problem": "Wetlands in Western Uganda are drained and filled because they appear to have no economic value to the people living beside them. Conservation that forbids use rarely lasts; conservation that pays is more likely to.",
@@ -712,9 +709,9 @@ PROJECTS = [
     },
     {
         "slug": "camping", "num": "03", "title": "Camping & Outdoor Gear",
-        "tag": "Youth empowerment", "img": "vehicle-rear.webp",
-        "images": [("vehicle-rear.webp", "The foundation's own signage lists the camping site and outdoor services."),
-                   ("grounds.webp", "Open ground on the site used for camping.")],
+        "tag": "Youth empowerment", "img": "grounds.webp",
+        "images": [("grounds.webp", "The open ground on the site where camping groups pitch tents."),
+                   ("vehicle-rear.webp", "The foundation vehicle's rear window, listing the camping and outdoor services it runs.")],
         "summary": "Camping equipment and outdoor services that let young people earn from tourism they can run themselves.",
         "intro": "Travellers heading further west often arrive without gear. The foundation provides tents, sleeping equipment and camp supplies, and trains young people to run campsite services. It is a low-capital entry point into tourism for people who would otherwise only find casual labour.",
         "problem": "Young people in the area have few routes into tourism beyond occasional casual work. Equipment costs keep them out of the parts of the trade that can be run as a small business.",
@@ -738,10 +735,10 @@ PROJECTS = [
     },
     {
         "slug": "education", "num": "04", "title": "Education Support",
-        "tag": "Education", "img": "class-2.webp",
-        "images": [("class-1.webp", "Children seated on wooden benches in a classroom run in a church hall, with a teacher writing at a desk."),
-                   ("class-2.webp", "Young children and their teacher in the classroom at the foundation site."),
-                   ("class-3.webp", "Children at desks in the classroom.")],
+        "tag": "Education", "img": "class-1.webp",
+        "images": [("class-1.webp", "Children at wooden benches in the classroom, heads down over their exercise books, a teacher working at the front."),
+                   ("class-2.webp", "A younger group with their teacher in the same classroom, sharing a table."),
+                   ("class-3.webp", "The classroom filling up, with pupils at desks across the room.")],
         "summary": "School support for vulnerable children: materials, fees where needed, retention and mentoring.",
         "intro": "The classroom on the foundation site serves children from the surrounding community. Support covers the things that most often end a child's schooling: exercise books, pens, uniforms, shoes and fees. The aim is unglamorous and specific: keep children in school.",
         "problem": "Families around Fort Portal face school costs that arrive all at once. When money is short, the first things cut are books, uniforms and fees, and the child who drops out rarely returns.",
@@ -832,7 +829,7 @@ PROJECTS = [
 
 def pcard(p):
     return f"""<a class="pcard reveal" href="project-{p['slug']}.html">
-  <div class="thumb"><img src="img/{p['img']}" alt="{p['title']} — EasyDuke Foundation programme photograph" loading="lazy" decoding="async" width="960" height="432"></div>
+  <div class="thumb"><img src="img/{p['img']}" alt="{p['images'][0][1]}" loading="lazy" decoding="async" width="960" height="432"></div>
   <div class="body">
     <span class="tag">{p['tag']}</span>
     <h3>{p['num']}. {p['title']}</h3>
