@@ -159,5 +159,28 @@
   } else { els.forEach(function(el){ el.classList.add('in'); }); }
 })();
 </script>
+<script>
+(function(){
+  var box=document.getElementById('hero-slides'); if(!box) return;
+  var imgs=[].slice.call(box.querySelectorAll('.slide')),
+      dots=[].slice.call(box.querySelectorAll('.dot')),
+      i=0, timer=null, paused=false,
+      still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n){
+    i=(n+imgs.length)%imgs.length;
+    imgs.forEach(function(im,k){ im.classList.toggle('on',k===i); });
+    dots.forEach(function(d,k){ d.classList.toggle('on',k===i); d.setAttribute('aria-selected',k===i?'true':'false'); });
+  }
+  function start(){ if(still||timer) return; timer=setInterval(function(){ if(!paused) show(i+1); },6000); }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+  dots.forEach(function(d){ d.addEventListener('click',function(){ show(+d.dataset.i); }); });
+  box.addEventListener('mouseenter',function(){ paused=true; });
+  box.addEventListener('mouseleave',function(){ paused=false; });
+  box.addEventListener('focusin',function(){ paused=true; });
+  box.addEventListener('focusout',function(){ paused=false; });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){ stop(); } else { start(); } });
+  start();
+})();
+</script>
 </body>
 </html>

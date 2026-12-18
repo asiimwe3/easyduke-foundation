@@ -33,6 +33,30 @@ ADDRESS = "Fort Portal–Kamwenge Road, Fort Portal, Western Uganda"
 YEAR = "2026"
 
 # ─────────────────────────────────────────────────────────────── stylesheet
+HERO_JS = """<script>
+(function(){
+  var box=document.getElementById('hero-slides'); if(!box) return;
+  var imgs=[].slice.call(box.querySelectorAll('.slide')),
+      dots=[].slice.call(box.querySelectorAll('.dot')),
+      i=0, timer=null, paused=false,
+      still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n){
+    i=(n+imgs.length)%imgs.length;
+    imgs.forEach(function(im,k){ im.classList.toggle('on',k===i); });
+    dots.forEach(function(d,k){ d.classList.toggle('on',k===i); d.setAttribute('aria-selected',k===i?'true':'false'); });
+  }
+  function start(){ if(still||timer) return; timer=setInterval(function(){ if(!paused) show(i+1); },6000); }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+  dots.forEach(function(d){ d.addEventListener('click',function(){ show(+d.dataset.i); }); });
+  box.addEventListener('mouseenter',function(){ paused=true; });
+  box.addEventListener('mouseleave',function(){ paused=false; });
+  box.addEventListener('focusin',function(){ paused=true; });
+  box.addEventListener('focusout',function(){ paused=false; });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){ stop(); } else { start(); } });
+  start();
+})();
+</script>"""
+
 CSS = """
 :root{
   --navy:#0b2233; --navy-2:#123449; --navy-3:#1a4661;
@@ -123,6 +147,15 @@ nav.main a.donate:hover{background:var(--gold-l);color:#231a02}
 .hero h1 em{font-style:normal;color:#7FD3F0}
 .hero .lead{color:#d7e3ea;max-width:60ch;margin-bottom:26px}
 .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.shot.slides{position:relative;overflow:hidden}
+.shot.slides .slide{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s ease}
+.shot.slides .slide.on{opacity:1}
+.slide-dots{position:absolute;left:0;right:0;bottom:18px;display:flex;gap:9px;justify-content:center;z-index:3}
+.slide-dots .dot{width:34px;height:5px;padding:0;border:0;border-radius:3px;background:rgba(255,255,255,.45);cursor:pointer;transition:background .2s ease,width .2s ease}
+.slide-dots .dot:hover{background:rgba(255,255,255,.8)}
+.slide-dots .dot.on{background:#fff;width:52px}
+.slide-dots .dot:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion: reduce){.shot.slides .slide{transition:none}}
 .hero-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:46px;
   background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.16);border-radius:var(--radius);overflow:hidden}
 .hero-facts div{background:rgba(8,28,42,.55);padding:16px 18px}
@@ -569,6 +602,7 @@ def page(path, title, desc, body, current, schema="", body_class=""):
 {body}
 </main>
 {footer()}
+{HERO_JS}
 </body>
 </html>
 """
@@ -814,7 +848,18 @@ def tick_list(items, cls=""):
 
 def build_home():
     hero = f"""<section class="hero">
-  <div class="shot"><img src="img/outreach.webp" alt="A community outreach day at EasyDuke Foundation, with neighbours and volunteers gathered under a tent" width="960" height="432" fetchpriority="high"></div>
+  <div class="shot slides" id="hero-slides">
+    <img class="slide on" src="img/outreach.webp" alt="Neighbours and volunteers gathered under a tent on a community outreach day" width="960" height="432" fetchpriority="high" decoding="async">
+    <img class="slide" src="img/class-1.webp" alt="Children at wooden benches in the classroom, heads down over their exercise books" width="960" height="432" loading="lazy" decoding="async">
+    <img class="slide" src="img/coffee.webp" alt="A coffee plot on a smallholder farm, with healthy green bushes" width="960" height="432" loading="lazy" decoding="async">
+    <img class="slide" src="img/escarpment-view.webp" alt="A guide and a guest at a lookout above green wetland and forest" width="960" height="432" loading="lazy" decoding="async">
+    <div class="slide-dots" aria-label="Hero photographs">
+      <button class="dot on" type="button" aria-label="Show the community outreach photograph" data-i="0"></button>
+      <button class="dot" type="button" aria-label="Show the classroom photograph" data-i="1"></button>
+      <button class="dot" type="button" aria-label="Show the coffee farm photograph" data-i="2"></button>
+      <button class="dot" type="button" aria-label="Show the wetland lookout photograph" data-i="3"></button>
+    </div>
+  </div>
   <div class="veil"></div>
   <div class="inner">
     <div class="kicker">Fort Portal · Western Uganda</div>

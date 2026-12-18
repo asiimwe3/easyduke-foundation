@@ -41,7 +41,18 @@
 </header>
 <main id="main">
 <section class="hero">
-  <div class="shot"><img src="img/outreach.webp" alt="A community outreach day at EasyDuke Foundation, with neighbours and volunteers gathered under a tent" width="960" height="432" fetchpriority="high"></div>
+  <div class="shot slides" id="hero-slides">
+    <img class="slide on" src="img/outreach.webp" alt="Neighbours and volunteers gathered under a tent on a community outreach day" width="960" height="432" fetchpriority="high" decoding="async">
+    <img class="slide" src="img/class-1.webp" alt="Children at wooden benches in the classroom, heads down over their exercise books" width="960" height="432" loading="lazy" decoding="async">
+    <img class="slide" src="img/coffee.webp" alt="A coffee plot on a smallholder farm, with healthy green bushes" width="960" height="432" loading="lazy" decoding="async">
+    <img class="slide" src="img/escarpment-view.webp" alt="A guide and a guest at a lookout above green wetland and forest" width="960" height="432" loading="lazy" decoding="async">
+    <div class="slide-dots" aria-label="Hero photographs">
+      <button class="dot on" type="button" aria-label="Show the community outreach photograph" data-i="0"></button>
+      <button class="dot" type="button" aria-label="Show the classroom photograph" data-i="1"></button>
+      <button class="dot" type="button" aria-label="Show the coffee farm photograph" data-i="2"></button>
+      <button class="dot" type="button" aria-label="Show the wetland lookout photograph" data-i="3"></button>
+    </div>
+  </div>
   <div class="veil"></div>
   <div class="inner">
     <div class="kicker">Fort Portal · Western Uganda</div>
@@ -302,6 +313,29 @@
     }, {rootMargin:'0px 0px -60px 0px'});
     els.forEach(function(el){ io.observe(el); });
   } else { els.forEach(function(el){ el.classList.add('in'); }); }
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('hero-slides'); if(!box) return;
+  var imgs=[].slice.call(box.querySelectorAll('.slide')),
+      dots=[].slice.call(box.querySelectorAll('.dot')),
+      i=0, timer=null, paused=false,
+      still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n){
+    i=(n+imgs.length)%imgs.length;
+    imgs.forEach(function(im,k){ im.classList.toggle('on',k===i); });
+    dots.forEach(function(d,k){ d.classList.toggle('on',k===i); d.setAttribute('aria-selected',k===i?'true':'false'); });
+  }
+  function start(){ if(still||timer) return; timer=setInterval(function(){ if(!paused) show(i+1); },6000); }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+  dots.forEach(function(d){ d.addEventListener('click',function(){ show(+d.dataset.i); }); });
+  box.addEventListener('mouseenter',function(){ paused=true; });
+  box.addEventListener('mouseleave',function(){ paused=false; });
+  box.addEventListener('focusin',function(){ paused=true; });
+  box.addEventListener('focusout',function(){ paused=false; });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){ stop(); } else { start(); } });
+  start();
 })();
 </script>
 </body>
