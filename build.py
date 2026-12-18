@@ -1,3 +1,4 @@
+import re
 #!/usr/bin/env python3
 """
 EasyDuke Foundation — site builder.
@@ -494,6 +495,33 @@ def footer() -> str:
 </script>"""
 
 
+def seo_desc(d):
+    """Keep descriptions inside the length Google shows without cutting mid-word."""
+    d = " ".join(d.split())
+    if len(d) <= 158:
+        return d
+    parts = re.split(r"(?<=[.!?])\s+", d)
+    out = ""
+    for s in parts:
+        cand = (out + " " + s).strip()
+        if len(cand) <= 158:
+            out = cand
+        else:
+            break
+    if len(out) >= 110:
+        return out
+    cut = d[:155].rsplit(" ", 1)[0].rstrip(" ,;:—-")
+    return cut + "."
+
+
+def breadcrumb(path, title):
+    """BreadcrumbList so Google can show the trail instead of a bare URL."""
+    items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"}]
+    if path != "index.html":
+        items.append({"@type": "ListItem", "position": 2, "name": title.split("|")[0].strip(), "item": BASE + "/" + path})
+    return json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}, ensure_ascii=False)
+
+
 def page(path, title, desc, body, current, schema="", body_class=""):
     schema_block = f'<script type="application/ld+json">{schema}</script>' if schema else ""
     doc = f"""<!doctype html>
@@ -502,23 +530,25 @@ def page(path, title, desc, body, current, schema="", body_class=""):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
-<meta name="description" content="{desc}">
+<meta name="description" content="{seo_desc(desc)}">
 <link rel="canonical" href="{BASE}/{path}">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
 <meta name="theme-color" content="#0b2233">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{ORG_NAME}">
 <meta property="og:title" content="{title}">
-<meta property="og:description" content="{desc}">
+<meta property="og:description" content="{seo_desc(desc)}">
 <meta property="og:url" content="{BASE}/{path}">
 <meta property="og:image" content="{BASE}/img/outreach.webp">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
-<meta name="twitter:description" content="{desc}">
+<meta name="twitter:description" content="{seo_desc(desc)}">
 <meta name="twitter:image" content="{BASE}/img/outreach.webp">
 <link rel="stylesheet" href="styles.css?v=2026-12-14">
 {schema_block}
+<script type="application/ld+json">{breadcrumb(path, title)}</script>
 </head>
 <body{body_class}>
 {nav(current)}
@@ -1607,15 +1637,20 @@ def build_support_alias():
 
 
 def build_sitemap(pages):
+    import datetime as _dt
+    stamp = _dt.date.today().isoformat()
     urls = "".join(
-        f'  <url><loc>{BASE}/{p}</loc><changefreq>{"weekly" if p in ("index.html","news.html") else "monthly"}</changefreq>'
+        f'  <url><loc>{BASE}/{p}</loc><lastmod>{stamp}</lastmod>'
+        f'<changefreq>{"weekly" if p in ("index.html","news.html") else "monthly"}</changefreq>'
         f'<priority>{"1.0" if p=="index.html" else "0.9" if p.startswith("project-") or p in ("projects.html","donate.html","partnerships.html") else "0.7"}</priority></url>\n'
         for p in pages)
     open("sitemap.xml", "w", encoding="utf-8").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n")
     open("robots.txt", "w", encoding="utf-8").write(
-        "User-agent: *\nAllow: /\n\nSitemap: " + BASE + "/sitemap.xml\n")
+        "User-agent: *\nAllow: /\nDisallow: /support.html\n\n"
+        "Sitemap: " + BASE + "/sitemap.xml\n"
+        "Host: " + BASE + "\n")
 
 
 def build_llms():

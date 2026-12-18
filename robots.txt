@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /support.html
 
 Sitemap: https://easydukefoundation.it.com/sitemap.xml
+Host: https://easydukefoundation.it.com
